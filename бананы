@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Банановый рай</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffde59 0%, #ff9a3d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 153, 0, 0.3);
+        }
+
+        h1 {
+            color: #ff7b00;
+            font-size: 3.5rem;
+            text-shadow: 3px 3px 0 #ffde59;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #6b4c00;
+            font-size: 1.2rem;
+        }
+
+        .banana-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .banana-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .banana-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .banana-card h2 {
+            color: #ff7b00;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .banana-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .tv-container {
+            background: #333;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            border: 15px solid #222;
+        }
+
+        .tv-title {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .tv-screen {
+            width: 100%;
+            height: 400px;
+            background: black;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .tv-button {
+            background: #ff7b00;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .tv-button:hover {
+            background: #ff9500;
+            transform: scale(1.05);
+        }
+
+        .tv-screen img {
+            max-width: 80px;
+            transition: transform 0.5s;
+        }
+
+        .tv-screen:hover img {
+            transform: scale(1.1);
+        }
+
+        .secret-video {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-title {
+            color: white;
+            font-size: 2rem;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .fight-announcement {
+            background: linear-gradient(45deg, #ff0000, #ff7b00);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fighter-image {
+            max-width: 300px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 10px;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .banana-animation {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: bananaFloat 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes bananaFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes tvActivate {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #6b4c00;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍌 Банановый Мир 🍌</h1>
+            <p class="subtitle">Здесь каждый найдет свой банановый рай!</p>
+        </header>
+
+        <div class="banana-grid">
+            <div class="banana-card" id="banana1">
+                <div class="emoji">🍌</div>
+                <h2>Банана</h2>
+                <p>Большой и спелый банан для настоящих ценителей. Источник калия и хорошего настроения!</p>
+            </div>
+
+            <div class="banana-card" id="banana2">
+                <div class="emoji">🍌</div>
+                <h2>Бананчик</h2>
+                <p>Маленький, но очень сладкий бананчик. Идеально подходит для перекуса!</p>
+            </div>
+
+            <div class="banana-card" id="banana3">
+                <div class="emoji">🤴</div>
+                <h2>Банановый Король</h2>
+                <p>Повелитель всех бананов. Его уважают в каждом фруктовом саду!</p>
+            </div>
+        </div>
+
+        <div class="tv-container">
+            <h2 class="tv-title">📺 Секретный Банановый Телевизор</h2>
+            <div class="tv-screen" id="tvScreen">
+                <img src="https://cdn-icons-png.flaticon.com/512/3618/3618514.png" alt="Телевизор" id="tvIcon">
+                <video class="secret-video" id="secretVideo" controls>
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            </div>
+            <button class="tv-button" id="tvButton">Включить секретное видео</button>
+            
+            <div class="fight-announcement" id="fightAnnouncement">
+                <h2>🔥 НОВЫЙ БОЕЦ В БАНАНОВОЙ ЛИГЕ! 🔥</h2>
+                <p>Представляем вам легендарного бойца - ДМИТРИЙ "БАНАННЫЙ МОЛОТ"!</p>
+                <div style="background: #000; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <p style="color: #ffde59; font-size: 1.5rem;">Сильные стороны:</p>
+                    <ul style="text-align: left; display: inline-block; color: white;">
+                        <li>⚡ Банановая молния - удар со скоростью света</li>
+                        <li>🛡️ Кожура-броня - непробиваемая защита</li>
+                        <li>🌀 Банановый ураган - круговой удар</li>
+                        <li>💥 Спелый апперкот - нокаутирующий удар</li>
+                    </ul>
+                </div>
+                <p>Следующий бой: Дмитрий vs Банановый Горилла</p>
+                <p style="color: #ffde59; font-size: 1.2rem; margin-top: 10px;">Не пропустите эпическую битву!</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 Банановый мир. Все права защищены. Бананы любят все! 🍌</p>
+        </footer>
+    </div>
+
+    <script>
+        // Анимация бананов при клике на карточки
+        document.querySelectorAll('.banana-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const emoji = this.querySelector('.emoji').textContent;
+                createBananaAnimation(emoji, event);
+                
+                // Анимация карточки
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+
+        // Функция создания анимации бананов
+        function createBananaAnimation(emoji, event) {
+            const banana = document.createElement('div');
+            banana.className = 'banana-animation';
+            banana.textContent = emoji;
+            banana.style.left = event.clientX + 'px';
+            banana.style.top = event.clientY + 'px';
+            
+            document.body.appendChild(banana);
+            
+            // Удаляем элемент после анимации
+            setTimeout(() => {
+                banana.remove();
+            }, 3000);
+        }
+
+        // Обработка клика на телевизор
+        const tvScreen = document.getElementById('tvScreen');
+        const tvButton = document.getElementById('tvButton');
+        const secretVideo = document.getElementById('secretVideo');
+        const tvIcon = document.getElementById('tvIcon');
+        const fightAnnouncement = document.getElementById('fightAnnouncement');
+        const tvTitle = document.querySelector('.tv-title');
+
+        let videoActivated = false;
+
+        tvButton.addEventListener('click', function() {
+            if (!videoActivated) {
+                // Анимация телевизора
+                tvScreen.style.animation = 'tvActivate 0.5s';
+                
+                setTimeout(() => {
+                    // Прячем иконку и показываем видео
+                    tvIcon.style.display = 'none';
+                    secretVideo.style.display = 'block';
+                    secretVideo.play();
+                    
+                    // Показываем анонс бойца
+                    setTimeout(() => {
+                        fightAnnouncement.style.display = 'block';
+                        tvTitle.textContent = '🎬 ИДЕТ ТРАНСЛЯЦИЯ БОЯ!';
+                        
+                        // Создаем праздничные бананы
+                        for (let i = 0; i < 20; i++) {
+                            setTimeout(() => {
+                                createBananaAnimation('🍌', {
+                                    clientX: Math.random() * window.innerWidth,
+                                    clientY: window.innerHeight
+                                });
+                            }, i * 100);
+                        }
+                    }, 2000);
+                    
+                    videoActivated = true;
+                    tvButton.textContent = 'Выключить видео';
+                    tvButton.style.background = '#ff0000';
+                }, 500);
+                
+                // Убираем анимацию
+                setTimeout(() => {
+                    tvScreen.style.animation = '';
+                }, 500);
+            } else {
+                // Выключаем видео
+                secretVideo.pause();
+                secretVideo.currentTime = 0;
+                secretVideo.style.display = 'none';
+                tvIcon.style.display = 'block';
+                fightAnnouncement.style.display = 'none';
+                videoActivated = false;
+                tvButton.textContent = 'Включить секретное видео';
+                tvButton.style.background = '#ff7b00';
+                tvTitle.textContent = '📺 Секретный Банановый Телевизор';
+            }
+        });
+
+        // Клик по самому экрану телевизора
+        tvScreen.addEventListener('click', function() {
+            if (videoActivated && !secretVideo.paused) {
+                secretVideo.pause();
+            } else if (videoActivated && secretVideo.paused) {
+                secretVideo.play();
+            }
+        });
+
+        // Создаем несколько летающих бананов при загрузке
+        window.addEventListener('load', function() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createBananaAnimation('🍌', {
+                        clientX: Math.random() * window.innerWidth,
+                        clientY: window.innerHeight
+                    });
+                }, i * 300);
+            }
+        });
+    </script>
+</body>
+</html>
